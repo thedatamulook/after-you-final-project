@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AFTER YOU – Prototype</title>
+<style>
+:root{--bg:#f6f8f8;--card:#fff;--tx:#2b3a3b;--mut:#6c7b7c;--line:#dde5e5;--pri:#357f83;--pri2:#2b6a6e;--soft:#eaf3f3;--red:#b3392f;--redbg:#fcefed;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.55}
+button{font:inherit;cursor:pointer}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px rgba(53,127,131,.15)}
+input:disabled,textarea:disabled{background:#f1f5f5;color:#445}
+textarea{min-height:76px;resize:vertical}
+label{font-weight:600;font-size:15px}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:10px 20px;font-weight:600}
+.btn:hover{background:var(--pri2)}
+.btn.out{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+.btn.out:hover{background:var(--soft)}
+.btn.delete{background:#b3392f;color:#fff}
+.btn.delete:hover{background:#922d25}
+.lnk{background:none;border:0;color:var(--pri);font-weight:600;padding:0;text-decoration:underline;text-underline-offset:3px}
+header{background:#fff;border-bottom:3px solid var(--pri);padding:12px 20px}
+.hi{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:2px;color:var(--pri);font-size:19px}
+.hu{font-size:14px;color:var(--mut);display:flex;gap:14px;align-items:center}
+main{max-width:960px;margin:0 auto;padding:26px 20px 50px}
+h1{font-size:23px;margin:0 0 4px;color:var(--tx)}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.tb{display:flex;gap:10px;margin-bottom:16px}
+.tb input{flex:2}.tb select{flex:1}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:10px;border-bottom:1px solid var(--line);background:#fafcfc}
+td{padding:13px 10px;border-bottom:1px solid var(--line)}
+tr:last-child td{border:0}
+.b{padding:2px 12px;border-radius:12px;font-size:13px;font-weight:600}
+.Pending{background:#fdf3dc;color:#8a6410}.Completed{background:#e0f1ea;color:#226b50}
+.toast{background:#e0f1ea;color:#226b50;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:6px}
+.sec{margin-top:16px}
+.sec label{display:flex;justify-content:space-between;margin-bottom:5px}
+.sec label span{font-weight:400;font-size:13px}
+.fl{color:#226b50}.em{color:var(--mut)}
+.err{background:var(--redbg);color:var(--red);border-radius:8px;padding:10px 14px;margin-top:16px;font-size:15px}
+.act{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--mut);margin-top:10px}
+.login{max-width:400px;margin:7vh auto 0;padding:0 16px}
+.login .card{padding:28px}
+.login h1{text-align:center;color:var(--pri);letter-spacing:2px}
+.login .sub{text-align:center}
+.login input{margin-bottom:12px}
+.demo{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.demo button{display:block;margin-top:5px;font-size:14px}
+@media (max-width:680px){
+header{padding:10px 14px}main{padding:18px 12px 40px}.card{padding:16px}
+.hu span{display:none}
+.tb{flex-direction:column}
+.g3{grid-template-columns:1fr}
+table,thead,tbody,tr,td{display:block;width:100%}
+thead{display:none}
+tr{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:10px;text-align:right}
+td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left}
+td.ac{justify-content:flex-start;gap:16px;padding-top:8px}td.ac::before{display:none}
+.btn{width:100%}.act .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var users=[
+{email:"nora@demo.com",pw:"1234",name:"Nora Al-Qahtani",role:"Employee"},
+{email:"faisal@demo.com",pw:"1234",name:"Faisal Al-Otaibi",role:"Successor"},
+{email:"supervisor@demo.com",pw:"1234",name:"Khalid Al-Harbi",role:"Supervisor"}];
+var cats=["Procurement","Finance","Operations"];
+var recs=[
+{id:1,title:"Monthly supplier orders",cat:"Procurement",succ:"Faisal Al-Otaibi",owner:"Nora Al-Qahtani",status:"Pending",s:{thing:"Monthly supplier orders: preparing and sending purchase orders.",why:"Keeps stock available so production is not delayed.",how:"Check inventory each Sunday, then send the order form to the supplier.",who:"",when:""}},
+{id:2,title:"Client invoice follow-up",cat:"Finance",succ:"Faisal Al-Otaibi",owner:"Nora Al-Qahtani",status:"Completed",s:{thing:"Follow up unpaid client invoices.",why:"Late payments affect monthly cash flow.",how:"Send a reminder after 7 days, then call the client.",who:"Finance team and client accounts contacts.",when:"Every Monday morning."}},
+{id:3,title:"Weekly inventory report",cat:"Operations",succ:"Faisal Al-Otaibi",owner:"Nora Al-Qahtani",status:"Pending",s:{thing:"Weekly inventory report.",why:"",how:"",who:"",when:""}},
+{id:4,title:"Equipment maintenance schedule",cat:"Operations",succ:"Faisal Al-Otaibi",owner:"Nora Al-Qahtani",status:"Pending",s:{thing:"Equipment maintenance schedule.",why:"Prevents breakdowns.",how:"Check the schedule monthly.",who:"Maintenance team.",when:""}}];
+var keys=[["thing","Thing"],["why","Why"],["how","How"],["who","Who"],["when","When"]];
+var me=null,fl={q:"",c:"",s:""},cur=null,msg="",nextId=5,R=document.getElementById("root");
+// Prototype data is kept in memory only, as described in the project report.
+function persistRecords(){}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function get(id){return recs.filter(function(x){return x.id==id})[0]}
+function missing(r){return keys.filter(function(k){return !r.s[k[0]].trim()}).map(function(k){return k[1]})}
+function go(v,id){cur=id||null;({login:login,list:list,form:form,view:view})[v]()}
+function shell(inner){return '<header><div class="hi"><span class="brand">AFTER YOU</span><div class="hu"><span>'+me.name+' · '+me.role+'</span><button class="lnk" onclick="logout()">Log out</button></div></div></header><main>'+inner+'</main>'}
+function login(){
+R.innerHTML='<div class="login"><div class="card"><h1>AFTER YOU</h1><p class="sub">Please log in to continue.</p><input id="em" placeholder="Email"><input id="pw" type="password" placeholder="Password"><div id="m"></div><button class="btn" style="width:100%" onclick="doLogin()">Log in</button><div class="demo">Demo accounts (password 1234):<button class="lnk" onclick="fill(0)">nora@demo.com · Employee</button><button class="lnk" onclick="fill(1)">faisal@demo.com · Successor</button><button class="lnk" onclick="fill(2)">supervisor@demo.com · Supervisor</button></div></div></div>'}
+function fill(i){document.getElementById("em").value=users[i].email;document.getElementById("pw").value="1234"}
+function doLogin(){var e=document.getElementById("em").value.trim(),p=document.getElementById("pw").value;
+var u=users.filter(function(x){return x.email==e&&x.pw==p})[0];
+if(!u){document.getElementById("m").innerHTML='<div class="err" style="margin:0 0 12px">Invalid email or password.</div>';return}
+me=u;go("list")}
+function logout(){me=null;fl={q:"",c:"",s:""};go("login")}
+function list(){
+var h='<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h1>Handover Records</h1><p class="sub">'+(me.role=="Employee"?"Create and manage handover records.":"Search and read handover records.")+'</p></div>'+(me.role=="Employee"?'<button class="btn" onclick="newRec()">New Record</button>':'')+'</div>'+(msg?'<div class="toast">'+msg+'</div>':'')+'<div class="card"><div class="tb"><input placeholder="Search records..." value="'+esc(fl.q)+'" oninput="fl.q=this.value;rows()"><select onchange="fl.c=this.value;rows()"><option value="">All categories</option>'+cats.map(function(c){return'<option'+(fl.c==c?' selected':'')+'>'+c+'</option>'}).join("")+'</select><select onchange="fl.s=this.value;rows()"><option value="">All statuses</option><option'+(fl.s=="Pending"?' selected':'')+'>Pending</option><option'+(fl.s=="Completed"?' selected':'')+'>Completed</option></select></div><table><thead><tr><th>Title</th><th>Category</th><th>Successor</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>';
+R.innerHTML=shell(h);msg="";rows()}
+function rows(){
+var q=fl.q.toLowerCase();
+var r=recs.filter(function(x){var all=(x.title+" "+keys.map(function(k){return x.s[k[0]]}).join(" ")).toLowerCase();return(!q||all.indexOf(q)>-1)&&(!fl.c||x.cat==fl.c)&&(!fl.s||x.status==fl.s)});
+document.getElementById("tb").innerHTML=r.length?r.map(function(x){
+var ed=me.role=="Employee"&&x.status=="Pending"&&x.owner==me.name;
+return '<tr><td data-l="Title">'+esc(x.title)+'</td><td data-l="Category">'+x.cat+'</td><td data-l="Successor">'+esc(x.succ)+'</td><td data-l="Status"><span class="b '+x.status+'">'+x.status+'</span></td><td class="ac"><button class="lnk" onclick="go(\'view\','+x.id+')">View</button>'+(ed?' <button class="lnk" onclick="go(\'form\','+x.id+')">Edit</button>':'')+'</td></tr>'}).join(""):'<tr><td style="text-align:center;color:var(--mut)">No records found.</td></tr>'}
+function newRec(){var r={id:nextId++,title:"",cat:"",succ:"",owner:me.name,status:"Pending",s:{thing:"",why:"",how:"",who:"",when:""},isNew:true};recs.push(r);go("form",r.id)}
+function form(){
+var r=get(cur);
+var h='<h1>'+(r.isNew?'New Handover Record':'Edit Handover Record')+'</h1><p class="sub">Fill in the five sections. You can save as Pending and finish later.</p><div class="card"><div class="g3"><input id="t" required placeholder="Title *" value="'+esc(r.title)+'"><select id="cat" required><option value="">Category *</option>'+cats.map(function(c){return'<option'+(r.cat==c?' selected':'')+'>'+c+'</option>'}).join("")+'</select><select id="su" required><option value="">Successor *</option><option'+(r.succ=="Faisal Al-Otaibi"?' selected':'')+'>Faisal Al-Otaibi</option></select></div>';
+keys.forEach(function(k){h+='<div class="sec"><label>'+k[1]+'<span id="st_'+k[0]+'"></span></label><textarea id="'+k[0]+'" oninput="mark()">'+esc(r.s[k[0]])+'</textarea></div>'});
+h+='<div id="m"></div><div class="act"><button class="btn" onclick="save(false)">Save</button><button class="btn out" onclick="save(true)">Mark as Completed</button>'+(r.isNew?'':'<button class="btn delete" onclick="deleteRecord()">Delete</button>')+'<button class="lnk" onclick="cancel()">Cancel</button></div><div class="hint">* Required to save the record.</div></div>';
+R.innerHTML=shell(h);mark()}
+function mark(){keys.forEach(function(k){var f=document.getElementById(k[0]).value.trim();var e=document.getElementById("st_"+k[0]);e.textContent=f?"Filled":"Empty";e.className=f?"fl":"em"})}
+function readForm(){
+return {
+ title:document.getElementById("t").value.trim(),
+ cat:document.getElementById("cat").value.trim(),
+ succ:document.getElementById("su").value.trim(),
+ s:{thing:document.getElementById("thing").value,why:document.getElementById("why").value,how:document.getElementById("how").value,who:document.getElementById("who").value,when:document.getElementById("when").value}
+};
+}
+function save(done){
+var r=get(cur), m=document.getElementById("m");
+if(!r || !m){return;}
+
+// Read and validate the three mandatory fields directly from the visible controls.
+// Do not update the record or leave the form until all three are present.
+var title=document.getElementById("t").value.trim();
+var category=document.getElementById("cat").value.trim();
+var successor=document.getElementById("su").value.trim();
+
+var missingRequired=[];
+if(!title){missingRequired.push("Title");}
+if(!category){missingRequired.push("Category");}
+if(!successor){missingRequired.push("Successor");}
+
+if(missingRequired.length){
+ m.innerHTML='<div class="err">Cannot save. Please complete the required field(s): <b>'+missingRequired.join(", ")+'</b>.</div>';
+ var firstMissing=missingRequired[0];
+ var target=firstMissing==="Title"?document.getElementById("t"):
+            firstMissing==="Category"?document.getElementById("cat"):
+            document.getElementById("su");
+ if(target){target.focus();}
+ return false;
+}
+
+var data=readForm();
+if(done){
+ var mi=keys.filter(function(k){return !data.s[k[0]].trim()}).map(function(k){return k[1]});
+ if(mi.length){
+  m.innerHTML='<div class="err">The record cannot be completed yet. Missing sections: <b>'+mi.join(", ")+'</b></div>';
+  return false;
+ }
+ r.status="Completed";
+ msg="Record completed successfully.";
+}else{
+ r.status="Pending";
+ msg="Record saved successfully as Pending.";
+}
+
+// Commit changes only after validation succeeds.
+r.title=title;
+r.cat=category;
+r.succ=successor;
+r.s=data.s;
+r.isNew=false;
+persistRecords();
+go("list");
+return true;
+}
+function cancel(){var r=get(cur);if(r&&r.isNew){recs.splice(recs.indexOf(r),1);}go("list")}
+function deleteRecord(){
+ var r=get(cur);
+ if(!r || r.isNew){return;}
+ if(!confirm("Are you sure you want to delete this record? This action cannot be undone.")){return;}
+ recs.splice(recs.indexOf(r),1);
+ msg="Record deleted successfully.";
+ go("list");
+}
+function view(){
+var r=get(cur);
+var h='<h1>'+esc(r.title)+' <span class="b '+r.status+'" style="font-size:14px;vertical-align:middle">'+r.status+'</span></h1><p class="sub">Read-only: fields are locked.</p><div class="card"><div class="g3"><input disabled value="'+esc(r.title)+'"><input disabled value="'+r.cat+'"><input disabled value="'+esc(r.succ)+'"></div>';
+keys.forEach(function(k){h+='<div class="sec"><label>'+k[1]+'</label><textarea disabled>'+esc(r.s[k[0]])+'</textarea></div>'});
+h+='<div class="act"><button class="btn out" onclick="go(\'list\')">Back</button></div></div>';
+R.innerHTML=shell(h)}
+go("login");
+</script>
+</body>
+</html>
